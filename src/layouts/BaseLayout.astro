@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  updatedAt?: string;
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  updatedAt = '2026-12-18',
+  structuredData,
+} = Astro.props;
+
+const canonicalURL = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : Astro.url.pathname;
+
+const siteName = '한국 출발 항공사 수하물 예외 규정 DB';
+const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    {structuredData && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(structuredData)}
+      />
+    )}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span>한국 출발 수하물 예외 DB</span>
+          <span class="brand-badge">2026 기준</span>
+        </a>
+        <nav class="site-nav" aria-label="주요 메뉴">
+          <a href="/">홈</a>
+          <a href="/guides/korea-departure-baggage-exceptions/">수하물 예외 총정리</a>
+          <a href="/guides/power-bank-rules-2026/">보조배터리 규정</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>{siteName}</strong> · 최종 검수일: {updatedAt}
+        </div>
+        <div>
+          본 데이터베이스는 국토교통부, 인천국제공항공사 및 한국 출발 주요 항공사(대한항공·아시아나항공·진에어·제주항공·트리니티항공 등)의 공개 고시를 바탕으로 정리한 참고 자료입니다. 실제 탑승 전 예약 항공권의 운임 규정과 항공사 최신 공지를 반드시 재확인하세요.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
