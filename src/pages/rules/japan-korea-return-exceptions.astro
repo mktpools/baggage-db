@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const domain = (Astro.site?.toString() || 'https://1e353399.baggage-db.pages.dev').replace(/\/$/, '');
+const canonicalUrl = `${domain}/rules/japan-korea-return-exceptions`;
+const updatedDate = '2026-12-18';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '홈', item: `${domain}/` },
+        { '@type': 'ListItem', position: 2, name: '복합 예외 규정', item: `${domain}/#rules` },
+        { '@type': 'ListItem', position: 3, name: '일본 출발 한국행 귀국편 주의 품목', item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: '일본 출발 한국행 귀국편 기내 반입·위탁 주의 품목 (곤약젤리·고데기 등)',
+      description:
+        '한국 출국 시 통과했더라도 도쿄·오사카·후쿠오카·삿포로 등 일본 공항 귀국편 보안검색에서 자주 압수되는 배터리 일체형 무선 고데기, 컵형 곤약젤리, 튜브 화장품, 삼각대(60cm 초과) 등 대표 주의 품목을 정리했습니다.',
+      datePublished: updatedDate,
+      dateModified: updatedDate,
+      inLanguage: 'ko-KR',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      author: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB 편집팀' },
+      publisher: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '일본 여행 후 한국 돌아올 때 컵형 곤약젤리와 튜브 화장품 기내 반입 기준은 어떻게 되나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '곤약젤리(컵형·파우치형 모두)와 푸딩·양갱류는 젤·반고체 식품으로 분류되어 기내 반입 시 100ml 이하 용기·1L 지퍼백 제한을 받으므로 위탁 수하물로 부치는 것이 안전합니다. 특히 컵형 곤약젤리는 한국 입국 세관(식품의약품안전처)에서도 수입 금지 품목으로 분류되어 반입 자체가 제한됩니다.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '한국에서 출국할 때는 통과했는데 일본 공항 귀국편에서 압수되는 대표 물품은 무엇인가요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '배터리가 분리되지 않는 일체형 무선 고데기(기내·위탁 모두 불가), 접은 길이 60cm를 초과하는 카메라 삼각대·셀카봉, 100ml를 넘는 튜브형 화장품·핸드크림·치약, 스프레이형 화장품, 그리고 보조배터리 2개 초과분이 대표적입니다.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="일본 출발 한국행 귀국편 기내 반입·위탁 주의 품목 (곤약젤리·고데기)"
+  description="한국 출국 시 통과했더라도 일본 공항(나리타·하네다·간사이·후쿠오카 등) 귀국편 보안검색과 한국 입국 세관에서 압수되는 무선 고데기, 곤약젤리, 화장품, 삼각대 기준을 정리했습니다."
+  canonicalUrl={canonicalUrl}
+  schema={schema}
+>
+  <article>
+    <header>
+      <nav aria-label="breadcrumb"><a href="/">홈</a> &gt; <a href="/#rules">복합 예외 규정</a> &gt; 일본 출발 한국행 귀국편 주의 품목</nav>
+      <h1>일본 출발 한국행 귀국편 기내 반입·위탁 주의 품목 (곤약젤리·고데기 등)</h1>
+      <p class="meta-line">
+        <strong>최종 확인일:</strong> <time datetime={updatedDate}>{updatedDate}</time> ·
+        <strong>적용 범위:</strong> 일본 주요 공항(NRT·HND·KIX·FUK·CTS 등) 출발 한국행 귀국편
+      </p>
+    </header>
+
+    <section id="summary">
+      <p>
+        <strong>항공 보안검색은 출발 국가의 규정을 따르므로, 한국 출국 시 통과한 물품이라도 일본 공항 귀국편에서 압수되거나 위탁이 거부될 수 있습니다.</strong>
+        가장 빈번한 압수 품목은 <strong>배터리 일체형 무선 고데기(기내·위탁 모두 금지), 컵형·파우치형 곤약젤리(액체·젤류 분류 및 컵형은 한국 반입 금지), 100ml 초과 튜브 화장품·치약, 접은 길이 60cm 초과 삼각대, 2개 초과 보조배터리</strong>입니다.
+      </p>
+    </section>
+
+    <section id="japan-table">
+      <h2>1. 일본 출발 한국행 귀국편 대표 압수·주의 품목 비교표</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>품목</th>
+            <th>기내 반입</th>
+            <th>위탁 수하물</th>
+            <th>압수·제한 사유 및 해결법</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>배터리 일체형 무선 고데기</strong></td>
+            <td><strong>불가</strong></td>
+            <td><strong>불가</strong></td>
+            <td>일본 국토교통성 기준 물리적 배터리 분리 불가 시 비행기 모드여도 압수 (<a href="/items/hair-straightener-curler">상세 보기</a>)</td>
+          </tr>
+          <tr>
+            <td><strong>컵형 곤약젤리</strong></td>
+            <td><strong>불가</strong></td>
+            <td><strong>한국 입국 반입 금지</strong></td>
+            <td>질식 위험으로 한국 식약처 수입·반입 금지 품목 (파우치형은 위탁 가능)</td>
+          </tr>
+          <tr>
+            <td><strong>파우치형 곤약젤리·푸딩·명란</strong></td>
+            <td>100ml 이하·1L 지퍼백만 가능</td>
+            <td><strong>가능 (위탁 권장)</strong></td>
+            <td>젤·반고체 식품은 액체류(LAGs)로 분류되어 기내 대량 반입 불가</td>
+          </tr>
+          <tr>
+            <td><strong>튜브 화장품·핸드크림·치약</strong></td>
+            <td>용기 100ml 이하·1L 지퍼백</td>
+            <td>가능</td>
+            <td>돈키호테·드럭스토어 구매 100g/100ml 초과 제품은 반드시 위탁</td>
+          </tr>
+          <tr>
+            <td><strong>삼각대 · 셀카봉 (접은 길이 60cm 초과)</strong></td>
+            <td><strong>불가</strong></td>
+            <td>가능</td>
+            <td>일본 공항 보안검색은 접은 길이 60cm 초과 시 기내 반입 금지 (<a href="/items/camera-tripod-drone">상세 보기</a>)</td>
+          </tr>
+          <tr>
+            <td><strong>보조배터리 (2026.4.20~)</strong></td>
+            <td>1인 최대 2개 (160Wh 이하)</td>
+            <td><strong>절대 불가</strong></td>
+            <td>한국·일본 동일하게 1인 2개 제한, 단자 절연 및 기내 사용·충전 금지 (<a href="/items/power-bank-wh-limit">상세 보기</a>)</td>
+          </tr>
+          <tr>
+            <td><strong>일본 육가공품 (소시지·육포·라멘 고기스프)</strong></td>
+            <td><strong>한국 검역 불가</strong></td>
+            <td><strong>한국 검역 불가</strong></td>
+            <td>가축전염병 검역 대상 — 미신고 적발 시 과태료 부과</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="exceptions">
+      <h2>2. 일본 면세 쇼핑(Tax-Free) 포장 개봉 주의사항</h2>
+      <p>
+        일본 드럭스토어나 백화점에서 화장품·식품 등 <strong>소모품</strong>을 면세(Tax-Free)로 구매하면 전용 밀봉 봉투에 담아줍니다.
+        액체·젤류가 포함된 소모품 면세 봉투는 출국 전 위탁 캐리어에 그대로 넣어야 하며(기내 반입 시 100ml 초과로 압수),
+        일본 체류 중 봉투를 개봉해 사용하면 출국 시 소비세(10%)를 추징당할 수 있습니다.
+      </p>
+    </section>
+
+    <section id="faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <h3>Q. 일본에서 산 파우치형 곤약젤리는 기내에 들고 탈 수 있나요?</h3>
+      <p>젤류는 액체류(LAGs)에 해당하므로 100ml 이하 개별 제품이 1L 지퍼백 안에 들어가는 극소량만 기내 반입이 가능하며, 여러 봉지를 구매했다면 반드시 위탁 수하물에 넣어야 합니다. 컵형 곤약젤리는 한국 입국 자체가 금지됩니다.</p>
+      <h3>Q. 일본에서 구매한 100ml 넘는 화장품을 면세 봉투째 기내에 들고 타도 되나요?</h3>
+      <p>아니요. 시내 드럭스토어·돈키호테의 면세 봉투는 공항 보안검색용 STEB가 아니므로 100ml를 초과하는 액체·크림·스프레이류는 반드시 위탁 수하물로 부쳐야 합니다.</p>
+    </section>
+  </article>
+</BaseLayout>

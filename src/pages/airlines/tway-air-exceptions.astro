@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const domain = (Astro.site?.toString() || 'https://1e353399.baggage-db.pages.dev').replace(/\/$/, '');
+const canonicalUrl = `${domain}/airlines/tway-air-exceptions`;
+const updatedDate = '2026-12-18';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '홈', item: `${domain}/` },
+        { '@type': 'ListItem', position: 2, name: '항공사별 예외 규정', item: `${domain}/#airlines` },
+        { '@type': 'ListItem', position: 3, name: '티웨이항공 수하물 규정', item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: '티웨이항공 수하물 규정: 단거리 vs 유럽(장거리) 노선별 차이',
+      description:
+        '티웨이항공(2026년 9월 트리니티항공 사명 변경, 편명 TW 유지)의 이벤트(0kg)·스마트(15kg)·일반(20kg) 운임 차이와 유럽 장거리 노선 무료 위탁 수하물, 일행 합산·사전 구매 25시간 전 마감 기준을 정리했습니다.',
+      datePublished: updatedDate,
+      dateModified: updatedDate,
+      inLanguage: 'ko-KR',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      author: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB 편집팀' },
+      publisher: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '티웨이항공(트리니티항공) 단거리 일본 노선과 유럽 장거리 노선의 무료 수하물 차이는 무엇인가요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '일본·동남아 단거리 노선은 이벤트 운임 0kg, 스마트 운임 15kg, 일반 운임 20kg으로 운임별 차이가 크지만, 유럽 장거리 노선(파리·로마·바르셀로나·프랑크푸르트 등)은 이코노미 운임 기준 23kg 1개(또는 운임별 20~23kg 이상) 등 장거리 전용 허용량이 별도로 적용됩니다.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '티웨이항공은 일행 간 위탁 수하물 무게 합산이 가능한가요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '네. 함께 탑승하는 가족·일행은 위탁 수하물 무게 합산이 가능하며(단일 가방 최대 32kg 상한), 다만 괌·사이판·밴쿠버·울란바토르·타슈켄트 등 일부 노선은 합산이 제한됩니다.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="티웨이항공(트리니티항공) 수하물 규정: 단거리 vs 유럽 노선별 차이"
+  description="티웨이항공(트리니티항공, TW)의 이벤트(0kg)·스마트(15kg)·일반(20kg) 운임 차이와 유럽 장거리 노선 수하물, 일행 합산, 사전 구매 25시간 전 마감 기준을 정리했습니다."
+  canonicalUrl={canonicalUrl}
+  schema={schema}
+>
+  <article>
+    <header>
+      <nav aria-label="breadcrumb"><a href="/">홈</a> &gt; <a href="/#airlines">항공사별 예외 규정</a> &gt; 티웨이항공 수하물 예외 규정</nav>
+      <h1>티웨이항공 수하물 규정: 단거리 vs 유럽(장거리) 노선별 차이</h1>
+      <p class="meta-line">
+        <strong>최종 확인일:</strong> <time datetime={updatedDate}>{updatedDate}</time> ·
+        <strong>항공사 코드:</strong> TW (티웨이항공 · 2026년 9월 트리니티항공 사명 변경, 편명 TW 유지)
+      </p>
+    </header>
+
+    <section id="summary">
+      <p>
+        <strong>티웨이항공(현 트리니티항공, TW)은 단거리 노선에서 이벤트 운임 0kg · 스마트 운임 15kg · 일반 운임 20kg으로 운임별 무료 위탁 차이가 크고, 유럽 장거리 노선에는 별도 장거리 기준이 적용됩니다.</strong>
+        기내 수하물은 휴대 가방 1개(<strong>40×20×55cm, 3변 합 115cm</strong>)와 개인 소지품 1개(면세품 포함)를 합산해 <strong>총 10kg 이내</strong>이며,
+        온라인 위탁 수하물 사전 구매는 <strong>출발 25시간 전까지 1인당 1회</strong> 마감 규칙이 있어 주의해야 합니다.
+      </p>
+    </section>
+
+    <section id="tw-table">
+      <h2>1. 티웨이항공(트리니티항공) 노선·운임별 무료 수하물 비교표</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>노선 / 운임</th>
+            <th>무료 위탁 수하물</th>
+            <th>기내 휴대 수하물</th>
+            <th>주요 예외 사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>단거리 · 이벤트 운임</strong></td>
+            <td><strong>0kg (미포함)</strong></td>
+            <td>10kg (가방 1 + 소지품 1)</td>
+            <td>출발 25시간 전 온라인 사전 구매 필수</td>
+          </tr>
+          <tr>
+            <td><strong>단거리 · 스마트 운임</strong></td>
+            <td>15kg</td>
+            <td>10kg (가방 1 + 소지품 1)</td>
+            <td>일행 간 무게 합산 가능 (일부 노선 제외)</td>
+          </tr>
+          <tr>
+            <td><strong>단거리 · 일반 운임</strong></td>
+            <td>20kg</td>
+            <td>10kg (가방 1 + 소지품 1)</td>
+            <td>단일 수하물 최대 32kg, 3변 합 203cm</td>
+          </tr>
+          <tr>
+            <td><strong>유럽 장거리 노선</strong><br />(이코노미 / 비즈니스)</td>
+            <td>이코노미 23kg 1개(운임별 상이) / 비즈니스 30~40kg대</td>
+            <td>이코노미 10kg / 비즈니스 각 10kg 2개(총 20kg)</td>
+            <td>노선·운임별 장거리 전용 규정 예약 화면 재확인 필수</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="exceptions">
+      <h2>2. 티웨이항공(트리니티항공) 핵심 예외 규정 4가지</h2>
+      <h3>1) 일행 간 위탁 무게 합산 가능 및 제외 노선</h3>
+      <p>
+        함께 탑승하는 가족·일행은 위탁 수하물 무료 허용량을 합산할 수 있습니다(예: 스마트 운임 2인 합계 30kg을 18kg+12kg으로 분배).
+        단, <strong>괌·사이판·밴쿠버·울란바토르·타슈켄트</strong> 노선은 합산이 제한되며, 합산 시에도 가방 1개당 32kg을 넘길 수 없습니다.
+      </p>
+      <h3>2) 기내 캐리어 두께 20cm 제한</h3>
+      <p>
+        기내용 캐리어 최대 규격은 <strong>40×20×55cm(바퀴·손잡이 포함)</strong>이므로 일반적인 23cm 두께의 확장형 캐리어는 탑승구에서 위탁 전환될 수 있습니다.
+      </p>
+      <h3>3) 온라인 사전 구매 마감 (출발 25시간 전)</h3>
+      <p>
+        위탁 수하물 온라인 사전 추가 구매는 <strong>출발 25시간 전까지</strong> 5kg 단위로 최대 35kg까지 가능하며, 편도마다 각각 신청해야 합니다.
+      </p>
+      <h3>4) 반려동물 화물칸 위탁 불가 (기내 동반 전용)</h3>
+      <p>
+        티웨이항공(트리니티항공)은 화물칸 위탁 반려동물을 받지 않으며, 생후 8주 이상 개·고양이와 케이지 합계 <strong>9kg 이내 기내 동반</strong>만 출발 2일 전 사전 예약으로 허용합니다(청주·타이중 등 일부 노선 제외).
+      </p>
+    </section>
+
+    <section id="faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <h3>Q. 티웨이항공 단거리 일본 노선과 유럽 장거리 노선 무료 수하물 차이는 무엇인가요?</h3>
+      <p>일본·동남아 단거리는 이벤트(0kg)·스마트(15kg)·일반(20kg)으로 나뉘는 반면, 유럽 장거리 노선은 이코노미 23kg 기준 등 장거리 전용 허용량이 적용됩니다.</p>
+      <h3>Q. 티웨이항공 이름이 트리니티항공으로 바뀌면서 수하물 규정도 달라졌나요?</h3>
+      <p>2026년 9월 사명이 트리니티항공으로 변경되었으나 편명(TW)과 운임별 0kg/15kg/20kg 구조, 기내 10kg(40×20×55cm) 핵심 규정 체계는 유지되고 있습니다.</p>
+    </section>
+  </article>
+</BaseLayout>

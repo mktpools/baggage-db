@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const domain = (Astro.site?.toString() || 'https://1e353399.baggage-db.pages.dev').replace(/\/$/, '');
+const canonicalUrl = `${domain}/airlines/asiana-exceptions`;
+const updatedDate = '2026-12-18';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '홈', item: `${domain}/` },
+        { '@type': 'ListItem', position: 2, name: '항공사별 예외 규정', item: `${domain}/#airlines` },
+        { '@type': 'ListItem', position: 3, name: '아시아나항공 수하물 예외 규정', item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: '아시아나항공 기내 반입·수하물 예외 및 규격 초과 기준',
+      description:
+        '아시아나항공 국제선 3변 합계 158cm 초과 기준, 미주 노선 23kg×2 예외, 악기 기내 별도 좌석(CBBG) 신청 조건 및 교체용 배터리 구분 예외를 정리했습니다.',
+      datePublished: updatedDate,
+      dateModified: updatedDate,
+      inLanguage: 'ko-KR',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      author: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB 편집팀' },
+      publisher: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '아시아나항공 위탁 수하물 3변 합계 158cm를 넘으면 어떻게 되나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '무료 위탁 허용 규격인 3변 합 158cm를 초과해 203cm 이하인 수하물은 크기 초과 요금이 부과되며, 203cm를 초과하거나 단일 무게가 32kg을 넘는 수하물은 원칙적으로 위탁 운송이 제한됩니다.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '아시아나항공에서 첼로 같은 대형 악기를 기내에 반입하려면 어떻게 신청하나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '3변의 합이 115cm를 초과하는 대형 악기(첼로, 가야금 등)는 기내 별도 좌석(CBBG, Cabin Baggage) 항공권을 사전에 예약센터를 통해 별도 구매해야 기내 반입이 가능하며, 좌석당 최대 무게 제한(통상 75kg 이내)과 안전벨트 고정 규격을 충족해야 합니다.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="아시아나항공 기내 반입·수하물 예외 및 규격 초과 기준 (158cm·CBBG)"
+  description="아시아나항공 국제선 무료 위탁(미주 23kg×2, 일반 23kg×1), 3변 합계 158cm 초과 기준, 악기 기내 별도 좌석(CBBG) 및 배터리 예외 규정을 정리했습니다."
+  canonicalUrl={canonicalUrl}
+  schema={schema}
+>
+  <article>
+    <header>
+      <nav aria-label="breadcrumb"><a href="/">홈</a> &gt; <a href="/#airlines">항공사별 예외 규정</a> &gt; 아시아나항공 수하물 예외 규정</nav>
+      <h1>아시아나항공 기내 반입·수하물 예외 및 규격 초과 기준</h1>
+      <p class="meta-line">
+        <strong>최종 확인일:</strong> <time datetime={updatedDate}>{updatedDate}</time> ·
+        <strong>항공사 코드:</strong> OZ (아시아나항공)
+      </p>
+    </header>
+
+    <section id="summary">
+      <p>
+        <strong>아시아나항공 이코노미 무료 위탁은 일반 국제선 23kg 1개, 미주 노선 23kg 2개, 국내선 20kg 1개이며, 모든 위탁 수하물의 무료 규격 상한은 세 변의 합 158cm입니다.</strong>
+        3변의 합이 158cm를 초과(203cm 이하)하면 크기 초과 수수료가 부과되고, 115cm를 초과하는 첼로 등 대형 악기는 <strong>기내 별도 좌석(CBBG)</strong>을 사전 예약·구매해야 기내에 실을 수 있습니다.
+        또한 보조배터리(1인 최대 2개)와 카메라용 교체용 예비 배터리(100Wh 이하 최대 5개)를 구분해 안내하는 세부 예외가 있습니다.
+      </p>
+    </section>
+
+    <section id="oz-table">
+      <h2>1. 아시아나항공 무료 수하물 및 규격 초과 기준표</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>이코노미 클래스</th>
+            <th>비즈니스 클래스</th>
+            <th>규격·무게 상한</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>국제선 (미주 외 노선)</strong></td>
+            <td>23kg × 1개</td>
+            <td>32kg × 2개</td>
+            <td>3변 합 158cm 이내 (초과 시 수수료, 최대 203cm)</td>
+          </tr>
+          <tr>
+            <td><strong>국제선 (미주 노선)</strong></td>
+            <td><strong>23kg × 2개</strong></td>
+            <td>32kg × 2개</td>
+            <td>3변 합 158cm 이내 (단일 최대 32kg)</td>
+          </tr>
+          <tr>
+            <td><strong>국내선</strong></td>
+            <td>20kg × 1개</td>
+            <td>30kg × 1개</td>
+            <td>3변 합 158cm 이내</td>
+          </tr>
+          <tr>
+            <td><strong>기내 휴대 수하물</strong></td>
+            <td>10kg × 1개 (+ 소지품 1개)</td>
+            <td>10kg × 2개</td>
+            <td>3변 합 115cm (55×40×20cm)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="exceptions">
+      <h2>2. 아시아나항공 핵심 예외 규정</h2>
+      <h3>악기 기내 별도 좌석 (CBBG) 신청 조건</h3>
+      <p>
+        바이올린 등 3변 합 115cm 이내의 소형 악기는 일반 기내 수하물로 반입할 수 있지만,
+        첼로·가야금·거문고처럼 115cm를 초과하는 악기는 파손 방지를 위해 <strong>기내 별도 좌석(CBBG)</strong>을 예약센터에서 사전 신청·구매해야 합니다.
+        온라인 일반 예약에서는 선택할 수 없으며, 하드케이스 보관 및 좌석 고정 규격·무게 상한을 충족해야 합니다.
+      </p>
+      <h3>보조배터리 vs 교체용 예비 배터리 구분</h3>
+      <p>
+        2026년 4월 20일 기준 아시아나항공은 보조배터리(Power Bank)를 1인 최대 2개(160Wh 이하, 기내 사용·충전 금지)로 제한하되,
+        카메라용 등 <strong>교체용 예비 배터리(Spare Battery)</strong>는 100Wh 이하 최대 5개로 구분 안내합니다(100~160Wh 구간은 보조배터리와 합산 2개).
+        상세 기준은 <a href="/items/power-bank-wh-limit">보조배터리 기내 반입 규정</a>을 참고하세요.
+      </p>
+    </section>
+
+    <section id="faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <h3>Q. 아시아나항공 위탁 수하물 3변 합계 158cm를 넘으면 어떻게 되나요?</h3>
+      <p>158cm 초과~203cm 이하 구간은 노선별 크기 초과 요금이 부과되며, 203cm를 넘거나 1개당 32kg을 초과하면 위탁이 제한됩니다.</p>
+      <h3>Q. 아시아나항공 마일리지로 발권한 공동운항편 수하물은 어느 기준을 따르나요?</h3>
+      <p>일반 국제선은 최중요 구간 운항사(MSC) 원칙, 미주 출도착 노선은 첫 구간 마케팅 항공사(발권사) 규정이 적용됩니다. 자세한 내용은 <a href="/rules/codeshare-baggage-rule">공동운항 수하물 규정</a>을 확인하세요.</p>
+    </section>
+  </article>
+</BaseLayout>

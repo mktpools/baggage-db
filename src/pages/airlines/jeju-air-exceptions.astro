@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const domain = (Astro.site?.toString() || 'https://1e353399.baggage-db.pages.dev').replace(/\/$/, '');
+const canonicalUrl = `${domain}/airlines/jeju-air-exceptions`;
+const updatedDate = '2026-12-18';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '홈', item: `${domain}/` },
+        { '@type': 'ListItem', position: 2, name: '항공사별 예외 규정', item: `${domain}/#airlines` },
+        { '@type': 'ListItem', position: 3, name: '제주항공 수하물 예외 규정', item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: '제주항공 수하물 규정: 플라이/플라이백 운임별 차이 및 예외',
+      description:
+        '제주항공 플라이(베이직) 0kg vs 플라이백(스탠다드) 15kg 운임별 무료 위탁 수하물 차이, 기내 10kg 초과 시 현장 수수료, 출발 24시간 전 사전 구매 마감 기준을 정리했습니다.',
+      datePublished: updatedDate,
+      dateModified: updatedDate,
+      inLanguage: 'ko-KR',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      author: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB 편집팀' },
+      publisher: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '제주항공 플라이(특가·베이직) 운임은 위탁 수하물이 0kg인데 기내 10kg을 넘기면 어떻게 되나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '기내 수하물(캐리어 + 개인 소지품 합계 10kg)을 초과하면 탑승구 또는 체크인 카운터에서 강제 위탁 처리되며, 무료 위탁이 0kg인 운임이므로 위탁 수하물 현장 구매 기본 요금과 초과 수수료가 즉시 부과됩니다.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '제주항공 사전 수하물 추가 구매는 출발 몇 시간 전까지 가능한가요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '제주항공 온라인 사전 수하물 구매 및 취소(환불)는 출발 24시간 전까지만 가능합니다. 출발 24시간 이내에는 사전 구매와 환불 모두 불가능하며 공항 현장 요금이 적용됩니다.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="제주항공 수하물 규정: 플라이(베이직)·플라이백 운임 차이 및 예외"
+  description="제주항공 플라이/베이직 0kg vs 플라이백/스탠다드 15kg 운임별 수하물 차이, 기내 10kg 초과 수수료, 출발 24시간 전 사전 구매 마감 기준을 정리했습니다."
+  canonicalUrl={canonicalUrl}
+  schema={schema}
+>
+  <article>
+    <header>
+      <nav aria-label="breadcrumb"><a href="/">홈</a> &gt; <a href="/#airlines">항공사별 예외 규정</a> &gt; 제주항공 수하물 예외 규정</nav>
+      <h1>제주항공 수하물 규정: 플라이/플라이백 운임별 차이 및 예외</h1>
+      <p class="meta-line">
+        <strong>최종 확인일:</strong> <time datetime={updatedDate}>{updatedDate}</time> ·
+        <strong>항공사 코드:</strong> 7C (제주항공)
+      </p>
+    </header>
+
+    <section id="summary">
+      <p>
+        <strong>제주항공은 같은 항공편이라도 운임 등급에 따라 무료 위탁 수하물이 0kg(플라이·베이직)과 15kg(플라이백·스탠다드·플렉스)으로 완전히 갈립니다.</strong>
+        특가·베이직(플라이) 항공권으로 캐리어를 부쳐야 한다면 반드시 <strong>출발 24시간 전까지 온라인 사전 구매</strong>를 완료해야 하며,
+        공항 현장에서 15kg을 결제하거나 탑승구에서 기내 10kg 초과로 적발되면 편도 5~8만 원대 이상의 높은 현장 수수료가 부과됩니다.
+      </p>
+    </section>
+
+    <section id="jeju-table">
+      <h2>1. 제주항공 운임별 무료 수하물 허용량 비교표</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>운임 등급</th>
+            <th>무료 위탁 수하물</th>
+            <th>기내 휴대 수하물</th>
+            <th>주요 주의사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>플라이 / 베이직 (특가)</strong></td>
+            <td><strong>0kg (미포함)</strong></td>
+            <td>10kg (가방 1 + 소지품 1 합산)</td>
+            <td>위탁 필요 시 출발 24시간 전 사전 구매 필수</td>
+          </tr>
+          <tr>
+            <td><strong>플라이백 / 스탠다드·플렉스</strong></td>
+            <td>15kg (괌·사이판 등 일부 노선 개수제 예외)</td>
+            <td>10kg (가방 1 + 소지품 1 합산)</td>
+            <td>3변 합 203cm 이내, 단일 최대 32kg</td>
+          </tr>
+          <tr>
+            <td><strong>비즈라이트</strong></td>
+            <td>30kg</td>
+            <td>10kg (규격 40×20×55cm 이내)</td>
+            <td>우선 수하물 처리 포함</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="exceptions">
+      <h2>2. 제주항공에서 가장 자주 걸리는 수하물 예외 3가지</h2>
+      <h3>1) 기내 10kg 합산 및 규격(40×20×55cm) 초과</h3>
+      <p>
+        기내용 캐리어 1개(40×20×55cm)와 개인 휴대품 1개(노트북 가방·핸드백·면세품 등 35×15×40cm)를 합쳐 <strong>총 10kg 이하</strong>여야 합니다.
+        탑승구에서 무게나 크기가 초과되면 강제 위탁 처리되며 기본 위탁 수수료(2~3만 원대)와 초과 무게 요금이 별도로 부과됩니다.
+      </p>
+      <h3>2) 사전 수하물 구매·환불 마감 (출발 24시간 전)</h3>
+      <p>
+        제주항공 온라인 사전 수하물은 <strong>출발 24시간 전까지</strong>만 구매와 취소(환불)가 가능하며,
+        무료 허용량 포함 최대 40kg까지 추가할 수 있습니다. 출발 24시간 이내에는 구매·취소가 불가하며 공항 현장 요금이 적용됩니다.
+        항공사별 사전 구매 vs 현장 결제 비교는 <a href="/rules/prepaid-vs-airport-fee">초과 수하물 사전 구매 vs 공항 현장 결제 비교</a>를 참고하세요.
+      </p>
+      <h3>3) 위탁 0kg 특가 운임의 현장 결제 부담</h3>
+      <p>
+        제주항공 공항 현장 위탁 요금은 온라인 사전 구매보다 크게 높게 책정되어 있습니다(2026년 10월 공항 현장 요금 인상 반영).
+        특가 운임 구매 직후 캐리어 위탁 가능성이 있다면 24시간 마감 전에 마이페이지에서 미리 묶음 구매하는 것이 가장 저렴합니다.
+      </p>
+    </section>
+
+    <section id="faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <h3>Q. 제주항공 플라이(베이직) 특가 항공권인데 캐리어를 부치려면 공항에서 얼마를 내야 하나요?</h3>
+      <p>플라이·베이직 운임은 무료 위탁이 0kg이므로 공항 현장에서 15kg 기준 위탁을 결제하면 노선에 따라 약 7만 원대 안팎의 높은 요금이 부과됩니다. 반드시 출발 24시간 전 온라인 사전 구매를 이용하는 것이 유리합니다.</p>
+      <h3>Q. 제주항공 기내 수하물 10kg에 면세품 쇼핑백도 포함되나요?</h3>
+      <p>네. 기내용 캐리어 1개와 개인 소지품(면세품 포함) 1개의 총합이 10kg을 넘지 않아야 합니다.</p>
+    </section>
+  </article>
+</BaseLayout>

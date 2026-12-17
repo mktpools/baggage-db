@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const domain = (Astro.site?.toString() || 'https://1e353399.baggage-db.pages.dev').replace(/\/$/, '');
+const canonicalUrl = `${domain}/rules/codeshare-baggage-rule`;
+const updatedDate = '2026-12-18';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '홈', item: `${domain}/` },
+        { '@type': 'ListItem', position: 2, name: '복합 예외 규정', item: `${domain}/#rules` },
+        { '@type': 'ListItem', position: 3, name: '공동운항(코드셰어) 항공편 수하물 규정', item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: '공동운항(코드셰어) 항공편 수하물 규정: 발권사 vs 운항사 기준',
+      description:
+        '공동운항(코드셰어) 및 연결 항공권에서 IATA 최중요 구간(MSC) 원칙과 미국·캐나다 출도착 노선의 최초 마케팅 항공사(US DOT First Marketing Carrier) 예외를 정리했습니다.',
+      datePublished: updatedDate,
+      dateModified: updatedDate,
+      inLanguage: 'ko-KR',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      author: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB 편집팀' },
+      publisher: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '대한항공에서 발권했는데 실제 비행기는 다른 항공사 공동운항(코드셰어)이면 수하물 규정은 어디를 따르나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '일반 국제선(유럽·동남아·일본 등)은 IATA 최중요 구간(MSC) 원칙에 따라 대륙·지역 간 경계를 넘는 가장 주요한 구간의 항공사 규정을 따릅니다. 단, 미국·캐나다 출발 또는 도착이 포함된 여정은 예외적으로 미국 교통부(US DOT) 규정에 따라 첫 번째 구간의 마케팅 항공사(발권 편명 항공사) 규정이 전 여정에 적용됩니다.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '공동운항편에서 기내 휴대 수하물 크기·무게도 마케팅 항공사 기준을 따르나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '아니요. 무료 위탁 수하물은 MSC 또는 US DOT 기준을 따르지만, 기내 휴대 수하물(무게·규격)과 보조배터리 등 기내 안전 규정은 실제로 탑승하는 비행기의 운항 항공사(Operating Carrier) 기준이 우선 적용되는 경우가 많습니다.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="공동운항(코드셰어) 항공편 수하물 규정: 발권사 vs 운항사 (MSC·US DOT)"
+  description="공동운항(코드셰어) 항공편과 연결 항공권의 수하물 규정 적용 기준인 IATA MSC 원칙과 미주 노선(US DOT 최초 마케팅 항공사) 예외를 비교 정리했습니다."
+  canonicalUrl={canonicalUrl}
+  schema={schema}
+>
+  <article>
+    <header>
+      <nav aria-label="breadcrumb"><a href="/">홈</a> &gt; <a href="/#rules">복합 예외 규정</a> &gt; 공동운항(코드셰어) 수하물 규정</nav>
+      <h1>공동운항(코드셰어) 항공편 수하물 규정: 발권사 vs 운항사 기준</h1>
+      <p class="meta-line">
+        <strong>최종 확인일:</strong> <time datetime={updatedDate}>{updatedDate}</time> ·
+        <strong>적용 범위:</strong> 단일 발권(Through-Ticket) 코드셰어·인터라인 국제선
+      </p>
+    </header>
+
+    <section id="summary">
+      <p>
+        <strong>공동운항(코드셰어) 항공편의 무료 위탁 수하물 규정은 노선에 따라 두 가지 국제 원칙이 갈립니다.</strong>
+        일반 국제선(유럽·동남아·일본 등)은 <strong>IATA 최중요 구간(MSC, Most Significant Carrier) 원칙</strong>에 따라 가장 주요한 장거리 구간의 항공사 규정을 따르지만,
+        <strong>미국·캐나다 출도착 여정</strong>은 미국 교통부(US DOT) 규정상 예외적으로 <strong>여정의 첫 번째 구간 마케팅 항공사(항공권에 기재된 편명 항공사)</strong>의 규정이 전체 여정에 일괄 적용됩니다.
+      </p>
+    </section>
+
+    <section id="codeshare-table">
+      <h2>1. 일반 국제선(MSC) vs 미주 노선(US DOT) 적용 기준 비교표</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>일반 국제선 (미주 제외)</th>
+            <th>미국·캐나다 출도착 노선</th>
+            <th>별도 발권 (Self-Transfer)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>적용 원칙</strong></td>
+            <td>IATA MSC (최중요 구간 항공사)</td>
+            <td><strong>US DOT First Marketing Carrier</strong></td>
+            <td>각 항공권별 개별 규정 적용</td>
+          </tr>
+          <tr>
+            <td><strong>무료 위탁 기준</strong></td>
+            <td>대륙(IATA TC1·2·3) 간 경계를 처음 넘는 주요 구간 항공사</td>
+            <td>첫 구간 항공권 편명(마케팅 항공사) 규정 전 구간 적용</td>
+            <td>항공사마다 따로 충족 필요</td>
+          </tr>
+          <tr>
+            <td><strong>기내 휴대 수하물</strong></td>
+            <td>실제 탑승하는 <strong>운항 항공사(Operating Carrier)</strong> 기준 우선</td>
+            <td>실제 탑승하는 <strong>운항 항공사</strong> 기준 우선</td>
+            <td>각 운항사 기준</td>
+          </tr>
+          <tr>
+            <td><strong>확인 방법</strong></td>
+            <td>전자항공권(E-Ticket) 하단 <code>Baggage Allowance</code> 표기 확인</td>
+            <td>전자항공권(E-Ticket) 표기 및 마케팅 항공사 규정 확인</td>
+            <td>각 예약 내역 별도 확인</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="english-summary">
+      <h2>2. Korea to US Codeshare Baggage Rule (English Summary)</h2>
+      <p>
+        For itineraries with an origin or ultimate destination in the <strong>United States or Canada</strong> (such as Korea to US codeshare flights),
+        <strong>US DOT Order 2009-9-20 (First Marketing Carrier Rule)</strong> overrides IATA's Most Significant Carrier (MSC) rule.
+        This means the baggage allowance and fees of the <strong>marketing carrier on the first flight segment</strong> (the airline code printed on your ticket) apply throughout the entire single-ticket itinerary,
+        even if the flight is operated by a partner airline. However, <strong>carry-on size and weight limits</strong> are generally enforced by the <strong>operating carrier</strong> at the gate.
+      </p>
+    </section>
+
+    <section id="exceptions">
+      <h2>3. 마일리지 발권 및 초과 수하물 결제 시 주의사항</h2>
+      <ul>
+        <li><strong>마일리지 항공권(제휴사 탑승):</strong> 아시아나·대한항공 마일리지로 스타얼라이언스·스카이팀 제휴 항공사를 발권한 경우에도 단일 항공권이라면 노선에 따라 MSC 또는 US DOT 원칙이 동일하게 적용되며, 정확한 허용량은 발급된 E-Ticket의 <code>2PC</code> 또는 <code>23K</code> 표기가 최종 기준입니다.</li>
+        <li><strong>초과 수하물 사전 구매 불가 예외:</strong> 공동운항편은 발권 항공사가 아닌 실제 운항 항공사 카운터에서 체크인하므로, 온라인 초과 수하물 사전 구매가 제한되고 공항 현장에서 운항사 요율로 결제해야 하는 경우가 많습니다.</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <h3>Q. 대한항공에서 발권했는데 실제 비행기는 다른 항공사 공동운항이면 수하물 규정은 어디를 따르나요?</h3>
+      <p>일반 국제선은 IATA MSC(최중요 구간 항공사) 기준을, 미국·캐나다 출도착 노선은 첫 구간 마케팅 항공사(발권 편명 항공사) 규정을 따릅니다.</p>
+      <h3>Q. 아시아나 마일리지로 끊은 공동운항편은 수하물 무게가 어느 항공사 기준인가요?</h3>
+      <p>미주 출도착이면 첫 구간 마케팅 항공사, 그 외 국제선이면 최중요 구간(MSC) 항공사 기준이 적용되며, 발권 완료 후 E-Ticket에 기재된 무료 수하물 표기를 최종 확인해야 합니다.</p>
+    </section>
+  </article>
+</BaseLayout>

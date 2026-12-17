@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const domain = (Astro.site?.toString() || 'https://1e353399.baggage-db.pages.dev').replace(/\/$/, '');
+const canonicalUrl = `${domain}/items/camera-tripod-drone`;
+const updatedDate = '2026-12-18';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '홈', item: `${domain}/` },
+        { '@type': 'ListItem', position: 2, name: '품목별 예외 규정', item: `${domain}/#items` },
+        { '@type': 'ListItem', position: 3, name: '카메라 삼각대·드론·리튬배터리 기내 반입 비교', item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: '카메라 삼각대·드론·리튬배터리 기내 반입 길이 제한 비교',
+      description:
+        '카메라 삼각대·셀카봉의 접은 길이 제한(한국·일본·중국 공항 차이)과 드론 본체 위탁·리튬배터리 기내 분리 휴대 기준을 정리했습니다.',
+      datePublished: updatedDate,
+      dateModified: updatedDate,
+      inLanguage: 'ko-KR',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      author: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB 편집팀' },
+      publisher: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '카메라 삼각대는 접었을 때 몇 cm까지 기내 반입이 가능한가요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '한국 출발 공항은 기내 수하물 규격(3변 합 115cm, 최대 변 55cm) 이내의 소형 삼각대를 대체로 허용하지만, 일본 공항은 접은 길이 60cm 초과 시 기내 반입을 금지하며 일부 해외 공항은 둔기 오인 우려로 30~50cm 초과 삼각대도 위탁을 요구합니다.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '드론과 드론 배터리는 위탁해야 하나요, 기내에 들고 타야 하나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '드론 본체는 배터리를 분리한 상태에서 위탁 또는 기내 반입이 가능하지만, 분리된 리튬폴리머·리튬이온 예비 배터리는 반드시 단락방지 조치 후 기내로만 휴대해야 합니다.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="카메라 삼각대·드론·리튬배터리 기내 반입 길이 제한 및 위탁 규정"
+  description="카메라 삼각대 접은 길이 제한(cm), 드론 본체 위탁·배터리 기내 분리, 카메라 예비 배터리 개수 예외 기준을 정리했습니다."
+  canonicalUrl={canonicalUrl}
+  schema={schema}
+>
+  <article>
+    <header>
+      <nav aria-label="breadcrumb"><a href="/">홈</a> &gt; <a href="/#items">품목별 예외 규정</a> &gt; 카메라 삼각대·드론·배터리</nav>
+      <h1>카메라 삼각대·드론·리튬배터리 기내 반입 길이 제한 비교</h1>
+      <p class="meta-line">
+        <strong>최종 확인일:</strong> <time datetime={updatedDate}>{updatedDate}</time> ·
+        <strong>적용 범위:</strong> 한국 출발 및 주요 해외 공항 보안검색 기준
+      </p>
+    </header>
+
+    <section id="summary">
+      <p>
+        <strong>카메라 삼각대는 접었을 때 기내 수하물 규격(최대 변 55cm 이내)이라도 해외 귀국 공항(일본 60cm, 일부 국가 30~50cm)에서 둔기 우려로 기내 반입이 거절될 수 있어 위탁 수하물로 부치는 것이 가장 안전합니다.</strong>
+        <strong>드론</strong>은 프로펠러·본체를 위탁하거나 기내에 들고 탈 수 있으나, <strong>리튬배터리(여분 배터리 포함)는 반드시 본체에서 분리해 단락방지 조치 후 기내로만 휴대</strong>해야 합니다.
+      </p>
+    </section>
+
+    <section id="gear-table">
+      <h2>1. 촬영 장비별 기내 반입 · 위탁 수하물 기준 비교표</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>품목</th>
+            <th>기내 반입</th>
+            <th>위탁 수하물</th>
+            <th>핵심 제한 수치 및 주의사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>카메라 삼각대 · 셀카봉</strong></td>
+            <td>조건부 가능 (공항별 상이)</td>
+            <td>가능 (권장)</td>
+            <td>한국 기내 최대 변 55cm 기준, 일본 접은 길이 60cm 초과 금지, 중국·동남아 일부 공항 엄격 제한</td>
+          </tr>
+          <tr>
+            <td><strong>카메라 본체 · 렌즈</strong></td>
+            <td>가능 (권장)</td>
+            <td>가능 (파손 면책 주의)</td>
+            <td>고가 전자장비는 위탁 시 파손 보상 제한이 있어 기내 휴대 권장</td>
+          </tr>
+          <tr>
+            <td><strong>드론 본체 (배터리 분리)</strong></td>
+            <td>가능 (기내 규격 이내)</td>
+            <td>가능</td>
+            <td>프로펠러 분리·고정 권장, 도착 국가 드론 반입 허가 규정 별도 확인</td>
+          </tr>
+          <tr>
+            <td><strong>드론·카메라 예비 리튬배터리</strong></td>
+            <td><strong>기내 휴대 필수</strong></td>
+            <td><strong>절대 불가</strong></td>
+            <td>100Wh 이하 위주, 100~160Wh는 항공사 사전 승인 필요, 단자 절연·지퍼백 개별 보관 필수</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="exceptions">
+      <h2>2. 촬영 장비 운송 시 자주 놓치는 예외 규정</h2>
+      <h3>삼각대 스파이크(금속 팁) 및 모노포드</h3>
+      <p>
+        접은 길이가 50cm 미만인 소형 삼각대라도 다리 끝에 뾰족한 금속 스파이크가 장착되어 있거나
+        금속 재질의 무거운 모노포드(일각대)는 보안검색 감독관 판단에 따라 위해 물품으로 분류되어 기내 반입이 거절될 수 있습니다.
+      </p>
+      <h3>카메라·드론 예비 배터리 개수와 보조배터리 구분</h3>
+      <p>
+        2026년 4월 20일부터 보조배터리(Power Bank)는 1인 최대 2개로 제한되었지만,
+        아시아나항공 등 일부 항공사는 <strong>교체용 예비 배터리(Spare Battery)</strong>를 별도 항목으로 구분해 100Wh 이하 최대 5개까지 허용합니다.
+        다만 항공사별 세부 운용이 다를 수 있으므로 탑승 전 반드시 확인하고, 모든 배터리는 단자 절연 후 기내 선반이 아닌 몸·앞좌석 주머니에 보관하세요.
+        자세한 배터리 기준은 <a href="/items/power-bank-wh-limit">보조배터리 기내 반입 규정</a>을 참고하세요.
+      </p>
+    </section>
+
+    <section id="faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <h3>Q. 카메라 삼각대는 접었을 때 몇 cm까지 기내 반입이 가능한가요?</h3>
+      <p>한국 출발 시 일반 기내 규격(최대 변 55cm) 이내의 소형 삼각대는 대체로 통과되지만, 일본은 접은 길이 60cm 초과를 금지하며 국가별 공항 재량으로 더 짧은 삼각대도 위탁을 요구할 수 있으므로 위탁 수하물에 넣는 것이 안전합니다.</p>
+      <h3>Q. 드론 배터리는 본체에 끼운 채로 위탁 캐리어에 넣어도 되나요?</h3>
+      <p>화재 위험이 있는 리튬배터리는 예비 배터리든 본체 분리 배터리든 기내 휴대가 원칙입니다. 드론 배터리는 본체에서 분리해 단자 절연(지퍼백·절연테이프) 후 기내에 직접 들고 타야 합니다.</p>
+    </section>
+  </article>
+</BaseLayout>

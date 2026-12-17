@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const domain = (Astro.site?.toString() || 'https://1e353399.baggage-db.pages.dev').replace(/\/$/, '');
+const canonicalUrl = `${domain}/guide/korea-airline-baggage-exceptions`;
+const updatedDate = '2026-12-18';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '홈', item: `${domain}/` },
+        { '@type': 'ListItem', position: 2, name: '가이드', item: `${domain}/guide/` },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: '한국 출발 주요 항공사 기내 반입·수하물 예외 규정 총정리',
+          item: canonicalUrl,
+        },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: '한국 출발 주요 항공사 기내 반입·수하물 예외 규정 총정리',
+      description:
+        '대한항공·아시아나항공·제주항공·진에어·티웨이항공·에어부산 등 한국 출발 주요 6개 항공사의 무료 수하물 허용량, 보조배터리·유모차·고데기 등 예외 품목 및 공동운항 규정을 한눈에 비교합니다.',
+      datePublished: updatedDate,
+      dateModified: updatedDate,
+      inLanguage: 'ko-KR',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      author: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB 편집팀' },
+      publisher: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '대형항공사(FSC)와 저비용항공사(LCC)의 수하물 예외 규정에서 가장 큰 차이는 무엇인가요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '대형항공사(대한항공·아시아나)는 기본 운임에 23kg 무료 위탁 수하물이 포함되지만, 저비용항공사(제주항공·티웨이·에어부산 등)는 특가·이벤트 운임에서 무료 위탁 수하물이 0kg인 경우가 많습니다. 단, 진에어는 기본 운임에도 15kg 무료 위탁 수하물을 포함하는 예외가 있습니다.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '한국 공항 출국 시 통과한 물품이 해외 귀국편에서 압수될 수도 있나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '네, 가능합니다. 보안검색은 출발 국가의 항공보안 규정을 따르므로 한국에서 통과된 배터리 일체형 무선 고데기나 컵형 곤약젤리라도 일본·중국 등 해외 공항 출발편에서는 기내 반입 또는 위탁이 거부될 수 있습니다.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '공동운항(코드셰어) 항공편을 탈 때는 어느 항공사의 수하물 규정을 따르나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '일반 국제선은 IATA 최중요 구간(MSC) 원칙에 따라 주요 구간을 운항하는 항공사 규정을 따릅니다. 단, 미국 출발·도착 노선은 미국 교통부(US DOT) 규정에 따라 첫 구간을 판매한 마케팅 항공사(발권사)의 규정이 전 여정에 적용됩니다.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="한국 출발 주요 항공사 기내 반입·수하물 예외 규정 총정리 (6개사 비교)"
+  description="대한항공·아시아나·제주항공·진에어·티웨이·에어부산의 무료 수하물, 보조배터리·유모차·고데기 예외 규정 및 공동운항·초과 요금 기준을 비교표로 정리했습니다."
+  canonicalUrl={canonicalUrl}
+  schema={schema}
+>
+  <article>
+    <header>
+      <nav aria-label="breadcrumb"><a href="/">홈</a> &gt; 가이드 &gt; 한국 출발 항공사 수하물 예외 규정 총정리</nav>
+      <h1>한국 출발 주요 항공사 기내 반입·수하물 예외 규정 총정리</h1>
+      <p class="meta-line">
+        <strong>최종 확인일:</strong> <time datetime={updatedDate}>{updatedDate}</time> ·
+        <strong>대상 항공사:</strong> 대한항공, 아시아나항공, 제주항공, 진에어, 티웨이항공(트리니티항공), 에어부산
+      </p>
+    </header>
+
+    <section id="summary">
+      <p>
+        <strong>한국 출발 항공편의 수하물 규정은 항공사(FSC·LCC), 운임 등급, 그리고 출발 공항의 현지 보안 기준에 따라 예외가 발생합니다.</strong>
+        보조배터리·전자담배처럼 모든 항공사에서 위탁이 전면 금지되는 품목이 있는 반면, 무료 위탁 수하물(0kg~23kg)과 접이식 유모차 기내 반입 규격, 초과 수하물 사전 구매 마감 시한은 항공사마다 다릅니다.
+        아래 마스터 비교표에서 6개 항공사의 핵심 기준을 먼저 확인한 뒤, 본인의 품목과 노선에 해당하는 세부 예외 문서를 점검하세요.
+      </p>
+    </section>
+
+    <section id="master-table">
+      <h2>1. 한국 출발 주요 6개 항공사 수하물 핵심 기준 비교표</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>항공사</th>
+            <th>무료 위탁 (단거리 기본)</th>
+            <th>기내 수하물 무게</th>
+            <th>보조배터리 (160Wh 이하)</th>
+            <th>접이식 유모차 기내 반입</th>
+            <th>상세 규정</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>대한항공</strong></td>
+            <td>23kg × 1개 (미주 2개)</td>
+            <td>10kg 이하</td>
+            <td>기내 휴대 전용 (최대 2개, 위탁 불가)</td>
+            <td>3변 합 115cm 이하 (일자형 20×20×100cm)</td>
+            <td><a href="/airlines/korean-air-exceptions">대한항공 예외</a></td>
+          </tr>
+          <tr>
+            <td><strong>아시아나항공</strong></td>
+            <td>23kg × 1개 (미주 2개)</td>
+            <td>10kg 이하</td>
+            <td>기내 휴대 전용 (최대 2개, 위탁 불가)</td>
+            <td>3변 합 115cm 이하 (일자형 115×25×25cm)</td>
+            <td><a href="/airlines/asiana-exceptions">아시아나 예외</a></td>
+          </tr>
+          <tr>
+            <td><strong>제주항공</strong></td>
+            <td>운임별 상이 (플라이/베이직 0kg · 플라이백/스탠다드 15kg)</td>
+            <td>10kg 이하</td>
+            <td>기내 휴대 전용 (최대 2개, 위탁 불가)</td>
+            <td>일자형 소형, 3변 합 115cm 이하</td>
+            <td><a href="/airlines/jeju-air-exceptions">제주항공 예외</a></td>
+          </tr>
+          <tr>
+            <td><strong>진에어</strong></td>
+            <td>15kg 포함 (기본·특가 운임)</td>
+            <td>10kg 이하</td>
+            <td>기내 휴대 전용 (최대 2개, 위탁 불가)</td>
+            <td>완전 접이식 3변 합 115cm 이하 (40×20×55cm)</td>
+            <td><a href="/airlines/jin-air-exceptions">진에어 예외</a></td>
+          </tr>
+          <tr>
+            <td><strong>티웨이항공</strong><br />(트리니티항공)</td>
+            <td>운임별 상이 (이벤트 0kg · 스마트 15kg · 일반 20kg)</td>
+            <td>10kg 이하</td>
+            <td>기내 휴대 전용 (최대 2개, 위탁 불가)</td>
+            <td>3변 합 115cm (55×40×20cm) 또는 우산형 100×20×20cm</td>
+            <td><a href="/airlines/tway-air-exceptions">티웨이 예외</a></td>
+          </tr>
+          <tr>
+            <td><strong>에어부산</strong></td>
+            <td>운임별 상이 (특가 0kg · 일반 15kg)</td>
+            <td>10kg 이하</td>
+            <td>기내 휴대 전용 (최대 2개, 위탁 불가)</td>
+            <td>일자형 접이식 3변 합 115cm 이하 (보관 공간 허용 시)</td>
+            <td><a href="/items/stroller-cabin-size">유모차 비교</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="cluster-links">
+      <h2>2. 품목별·복합 예외 규정 바로가기</h2>
+      <ul>
+        <li><strong>보조배터리:</strong> <a href="/items/power-bank-wh-limit">100Wh·160Wh 용량 기준, 2026년 4월 20일 개정 2개 제한 및 기내 사용·충전 금지</a></li>
+        <li><strong>접이식 유모차:</strong> <a href="/items/stroller-cabin-size">기내 반입 3변 합 115cm 규격과 게이트 위탁·수령 예외</a></li>
+        <li><strong>무선·유선 고데기:</strong> <a href="/items/hair-straightener-curler">배터리 일체형 vs 분리형 반입 기준 및 일본 귀국편 압수 주의</a></li>
+        <li><strong>카메라 삼각대·드론:</strong> <a href="/items/camera-tripod-drone">삼각대 접은 길이 제한과 드론 리튬배터리 분리 휴대 규정</a></li>
+        <li><strong>액체류·면세품 환승:</strong> <a href="/items/liquids-cosmetics-dutyfree">100ml·1L 지퍼백과 환승 구간 STEB 밀봉 면세품 예외</a></li>
+        <li><strong>전자담배·의약품·주사기:</strong> <a href="/items/e-cigarette-medicine">전자담배 위탁 금지 및 당뇨 주사기 영문 진단서 기준</a></li>
+        <li><strong>공동운항·초과요금·일본 귀국편:</strong> <a href="/rules/codeshare-baggage-rule">코드셰어 MSC vs 미주 발권사 기준</a> · <a href="/rules/prepaid-vs-airport-fee">사전 구매 vs 공항 현장 결제</a> · <a href="/rules/japan-korea-return-exceptions">일본 출발 한국행 압수 주의 품목</a></li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <h3>Q. 대형항공사(FSC)와 저비용항공사(LCC)의 수하물 예외 규정에서 가장 큰 차이는 무엇인가요?</h3>
+      <p>대형항공사(대한항공·아시아나)는 기본 운임에 23kg 무료 위탁 수하물이 포함되지만, 저비용항공사(제주항공·티웨이·에어부산 등)는 특가·이벤트 운임에서 무료 위탁 수하물이 0kg인 경우가 많습니다. 단, 진에어는 기본 운임에도 15kg 무료 위탁 수하물을 포함하는 예외가 있습니다.</p>
+      <h3>Q. 한국 공항 출국 시 통과한 물품이 해외 귀국편에서 압수될 수도 있나요?</h3>
+      <p>네, 가능합니다. 보안검색은 출발 국가의 항공보안 규정을 따르므로 한국에서 통과된 배터리 일체형 무선 고데기나 컵형 곤약젤리라도 일본·중국 등 해외 공항 출발편에서는 기내 반입 또는 위탁이 거부될 수 있습니다.</p>
+      <h3>Q. 공동운항(코드셰어) 항공편을 탈 때는 어느 항공사의 수하물 규정을 따르나요?</h3>
+      <p>일반 국제선은 IATA 최중요 구간(MSC) 원칙에 따라 주요 구간을 운항하는 항공사 규정을 따릅니다. 단, 미국 출발·도착 노선은 미국 교통부(US DOT) 규정에 따라 첫 구간을 판매한 마케팅 항공사(발권사)의 규정이 전 여정에 적용됩니다.</p>
+    </section>
+  </article>
+</BaseLayout>

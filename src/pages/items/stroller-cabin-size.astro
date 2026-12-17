@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const domain = (Astro.site?.toString() || 'https://1e353399.baggage-db.pages.dev').replace(/\/$/, '');
+const canonicalUrl = `${domain}/items/stroller-cabin-size`;
+const updatedDate = '2026-12-18';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '홈', item: `${domain}/` },
+        { '@type': 'ListItem', position: 2, name: '품목별 예외 규정', item: `${domain}/#items` },
+        { '@type': 'ListItem', position: 3, name: '접이식 유모차 기내 반입 규격 및 게이트 위탁 비교', item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: '항공사별 접이식 유모차 기내 반입 규격 및 게이트 위탁 비교',
+      description:
+        '대한항공·아시아나·제주항공·진에어·티웨이항공·에어부산의 접이식 유모차 기내 반입 최대 3변 합계(115cm) 기준과 탑승구 앞 게이트 위탁·도착지 수령 예외 조건을 비교했습니다.',
+      datePublished: updatedDate,
+      dateModified: updatedDate,
+      inLanguage: 'ko-KR',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      author: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB 편집팀' },
+      publisher: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '대한항공과 티웨이항공의 접이식 유모차 기내 반입 최대 규격 차이는 무엇인가요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '두 항공사 모두 접었을 때 세 변의 합 115cm 이하(우산형·일자형 소형은 약 100×20×20cm 이내)를 기준으로 하며, 기내 보관 공간이 부족하거나 규격을 초과하면 탑승구 앞에서 무료 위탁 처리됩니다.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '휴대용 유모차를 탑승구 앞에서 맡기면 내릴 때 바로 탑승구에서 받을 수 있나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '국제선은 도착지 탑승구 앞(Door-to-Door)에서 돌려받는 경우가 많지만, 국내선이나 도착 공항·항공사 사정(리모트 스탠드, 수하물 동선 등)에 따라 탑승구가 아닌 수하물 수취대에서 수령하는 예외가 자주 발생합니다.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="항공사별 접이식 유모차 기내 반입 규격 및 게이트 위탁 비교 (6개사)"
+  description="대한항공·아시아나·제주항공·진에어·티웨이·에어부산의 휴대용 유모차 기내 반입 3변 합계(115cm) 규격과 탑승구 앞 게이트 위탁·수령 예외를 비교표로 정리했습니다."
+  canonicalUrl={canonicalUrl}
+  schema={schema}
+>
+  <article>
+    <header>
+      <nav aria-label="breadcrumb"><a href="/">홈</a> &gt; <a href="/#items">품목별 예외 규정</a> &gt; 접이식 유모차 기내 반입</nav>
+      <h1>항공사별 접이식 유모차 기내 반입 규격 및 게이트 위탁 비교</h1>
+      <p class="meta-line">
+        <strong>최종 확인일:</strong> <time datetime={updatedDate}>{updatedDate}</time> ·
+        <strong>적용 범위:</strong> 한국 출발 주요 6개 항공사 (유·소아 동반 무료 위탁 포함)
+      </p>
+    </header>
+
+    <section id="summary">
+      <p>
+        <strong>접이식 유모차를 기내에 들고 타려면 접었을 때 3변의 합이 115cm 이하(또는 일자형 소형 규격 이내)여야 하며, 기내 선반 공간이 허용될 때만 반입할 수 있습니다.</strong>
+        규격을 초과하는 절충형·디럭스 유모차나 만석 편으로 기내 보관이 어려운 경우에는 체크인 카운터에서 태그를 발급받은 뒤 <strong>탑승구 앞(Gate)에서 무료 위탁</strong>할 수 있습니다.
+        다만 내릴 때 탑승구 앞에서 바로 돌려받는지, 수하물 수취대(벨트)에서 받는지는 국제선·국내선 및 도착 공항 사정에 따라 달라집니다.
+      </p>
+    </section>
+
+    <section id="stroller-table">
+      <h2>1. 한국 출발 주요 6개 항공사 유모차 기내 반입·게이트 위탁 비교표</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>항공사</th>
+            <th>기내 반입 허용 규격 (접었을 때)</th>
+            <th>게이트 앞 위탁 (Door-to-Door)</th>
+            <th>도착지 수령 위치 예외</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>대한항공</strong></td>
+            <td>3변 합 115cm 이하 (일자형 접이식 20×20×100cm 이내)</td>
+            <td>가능 (카운터에서 태그 사전 부착)</td>
+            <td>국제선은 통상 탑승구 앞, 국내선은 수하물 수취대</td>
+          </tr>
+          <tr>
+            <td><strong>아시아나항공</strong></td>
+            <td>3변 합 115cm 이하 (일자형 소형 115×25×25cm 이내)</td>
+            <td>가능 (카운터 신청 후 탑승구 위탁)</td>
+            <td>도착지 탑승구 앞 기본, 공항 사정에 따라 수취대</td>
+          </tr>
+          <tr>
+            <td><strong>제주항공</strong></td>
+            <td>일자형 소형, 3변 합 115cm 이하 (40×20×55cm 기준)</td>
+            <td>가능 (무료 위탁 1개 포함)</td>
+            <td>도착지 탑승구 앞 또는 수하물 수취 구역</td>
+          </tr>
+          <tr>
+            <td><strong>진에어</strong></td>
+            <td>완전 접이식 3변 합 115cm 이하 (40×20×55cm, 10kg 이내)</td>
+            <td>가능 (일부 해외 공항은 카운터 위탁)</td>
+            <td>공항 사정에 따라 탑승구 또는 수취대</td>
+          </tr>
+          <tr>
+            <td><strong>티웨이항공</strong><br />(트리니티항공)</td>
+            <td>3변 합 115cm (55×40×20cm) 또는 우산형 100×20×20cm</td>
+            <td>가능 (카운터 태그 부착 후 탑승구 접수)</td>
+            <td>도착지 탑승구 앞 또는 수하물 수취장</td>
+          </tr>
+          <tr>
+            <td><strong>에어부산</strong></td>
+            <td>일자형 접이식 3변 합 115cm 이하 (보관 공간 여유 시)</td>
+            <td>가능 (카운터 사전 신고 필수)</td>
+            <td>국내선·일부 공항 수하물 수취대 인도</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="exceptions">
+      <h2>2. 공항 현장에서 자주 발생하는 유모차 예외 상황</h2>
+      <h3>기내 반입 규격 이내라도 선반 만석 시 게이트 위탁 전환</h3>
+      <p>
+        요요(YOYO) 등 대표적인 기내용 휴대 유모차라도 만석 항공편이나 협동체(B737·A320 계열)에서 기내 선반 공간이 부족하면
+        승무원 판단에 따라 탑승구에서 위탁 수하물로 전환될 수 있습니다. 컵홀더·안전바·차양막 등 분리 가능한 액세서리는 미리 떼어두고 보호 커버를 준비하는 것이 안전합니다.
+      </p>
+      <h3>유아 무료 위탁 허용량과의 관계</h3>
+      <p>
+        유·소아 동반 승객은 성인 무료 수하물과 별개로 <strong>접이식 유모차·카시트·유아용 요람 중 1개</strong>를 무료로 추가 위탁할 수 있습니다.
+        다만 유모차와 카시트를 모두 가져가는 경우 2번째 품목은 성인 위탁 허용량에 포함되거나 초과 요금이 부과될 수 있습니다.
+        전체 항공사 비교는 <a href="/guide/korea-airline-baggage-exceptions">한국 출발 수하물 예외 총정리</a>를 참고하세요.
+      </p>
+    </section>
+
+    <section id="faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <h3>Q. 대한항공과 티웨이항공의 접이식 유모차 기내 반입 최대 규격 차이는 무엇인가요?</h3>
+      <p>두 항공사 모두 접었을 때 3변 합 115cm 이하(일자형·우산형 소형은 약 100×20×20cm 이내)를 기준으로 하며, 기내 보관 공간이 없으면 탑승구 앞에서 무료 위탁 처리됩니다.</p>
+      <h3>Q. 휴대용 유모차를 탑승구 앞에서 맡기면 내릴 때 바로 탑승구에서 받을 수 있나요?</h3>
+      <p>국제선 주요 공항은 탑승구 앞 수령이 가능한 경우가 많지만, 국내선이나 공항 지상조업 사정에 따라 수하물 수취대에서 돌려받는 예외가 있으므로 체크인 카운터에서 태그 부착 시 수령 위치를 미리 확인해야 합니다.</p>
+    </section>
+  </article>
+</BaseLayout>

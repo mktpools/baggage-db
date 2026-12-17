@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const domain = (Astro.site?.toString() || 'https://1e353399.baggage-db.pages.dev').replace(/\/$/, '');
+const canonicalUrl = `${domain}/items/liquids-cosmetics-dutyfree`;
+const updatedDate = '2026-12-18';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '홈', item: `${domain}/` },
+        { '@type': 'ListItem', position: 2, name: '품목별 예외 규정', item: `${domain}/#items` },
+        { '@type': 'ListItem', position: 3, name: '국제선 액체류·화장품·면세품(STEB) 환승 예외', item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: '국제선 액체류·화장품·면세품(STEB) 환승 시 기내 반입 예외',
+      description:
+        '국제선 액체·젤·에어로졸 100ml·1L 지퍼백 규정, 국내선 예외, 그리고 환승 시 100ml 초과 면세 화장품·주류가 압수되지 않는 STEB 밀봉봉투 조건을 정리했습니다.',
+      datePublished: updatedDate,
+      dateModified: updatedDate,
+      inLanguage: 'ko-KR',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      author: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB 편집팀' },
+      publisher: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '국제선 환승할 때 면세점에서 산 100ml 넘는 화장품 액체류가 압수되지 않으려면 어떻게 해야 하나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '면세점 결제 시 액체물 면세품 전용 보안봉투(STEB)에 구매 영수증이 밖에서 보이도록 함께 밀봉해야 하며, 최종 목적지행 항공기 탑승 전까지 절대로 개봉하지 않아야 합니다. 단, 일부 경유지(미국 입국 후 국내선 환승 등)는 보안 규정상 수하물로 재위탁이 필요할 수 있습니다.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '내용물이 50ml만 남은 150ml 화장품 통은 기내에 들고 탈 수 있나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '아니요. 액체류 기내 반입은 남은 내용물 양이 아니라 용기 자체의 표기 용량(100ml 이하)을 기준으로 판정하므로, 150ml 용기는 내용물이 절반 이하라도 압수됩니다.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="국제선 액체류·화장품·면세품(STEB) 환승 시 기내 반입 예외 규정"
+  description="국제선 액체류 100ml·1L 지퍼백 규정, 김치·고추장 위탁 기준, 환승 구간 100ml 초과 면세품 STEB 밀봉 예외 조건을 정리했습니다."
+  canonicalUrl={canonicalUrl}
+  schema={schema}
+>
+  <article>
+    <header>
+      <nav aria-label="breadcrumb"><a href="/">홈</a> &gt; <a href="/#items">품목별 예외 규정</a> &gt; 액체류·화장품·면세품(STEB)</nav>
+      <h1>국제선 액체류·화장품·면세품(STEB) 환승 시 기내 반입 예외</h1>
+      <p class="meta-line">
+        <strong>최종 확인일:</strong> <time datetime={updatedDate}>{updatedDate}</time> ·
+        <strong>적용 범위:</strong> 인천·김포·김해 등 한국 출발 국제선·국내선 및 환승 여정
+      </p>
+    </header>
+
+    <section id="summary">
+      <p>
+        <strong>한국 출발 국제선에서 액체·젤·스프레이류는 개별 용기당 100ml 이하를 1인당 1L 투명 지퍼백(약 20×20cm) 1개에 밀봉해야만 기내 반입할 수 있습니다.</strong>
+        단, <strong>국내선 출발은 100ml 제한이 적용되지 않으며</strong>, 국제선 공항 면세점에서 구매한 100ml 초과 액체류(향수·화장품·주류)는
+        <strong>액체물 면세품 전용 보안봉투(STEB)에 영수증을 동봉해 밀봉하고 최종 목적지 탑승 전까지 미개봉 상태를 유지</strong>할 때만 예외적으로 기내 반입·환승이 허용됩니다.
+      </p>
+    </section>
+
+    <section id="liquids-table">
+      <h2>1. 노선·품목별 액체류 및 면세품 반입 기준 비교표</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>기내 반입 기준</th>
+            <th>위탁 수하물 기준</th>
+            <th>주요 예외 사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>국제선 일반 액체·젤·화장품</strong></td>
+            <td>용기당 100ml 이하 · 1인당 1L 지퍼백 1개</td>
+            <td>가능 (스프레이류는 1개 500ml·총 2L 이하)</td>
+            <td>남은 양이 아닌 <strong>용기 표기 용량</strong> 기준</td>
+          </tr>
+          <tr>
+            <td><strong>국내선 액체·음료·화장품</strong></td>
+            <td>용량 제한 없음 (100ml 규정 미적용)</td>
+            <td>가능</td>
+            <td>인화성 없는 스프레이 500ml·총 2L, 도수 24~70도 주류 5L 제한 동일</td>
+          </tr>
+          <tr>
+            <td><strong>국제선 면세점 액체류 (STEB)</strong></td>
+            <td>STEB 밀봉 + 영수증 동봉 시 100ml 초과 가능</td>
+            <td>가능 (파손 주의)</td>
+            <td>최종 목적지 탑승 전 개봉 시 환승 검색대에서 전량 압수</td>
+          </tr>
+          <tr>
+            <td><strong>김치·고추장·된장·젤리류</strong></td>
+            <td>국제선 100ml 이하 용기만 가능 (사실상 불가)</td>
+            <td>가능 (용량 제한 없음, 밀봉 포장 필수)</td>
+            <td>국물·반고체·젤 형태 모두 액체류(LAGs)로 분류</td>
+          </tr>
+          <tr>
+            <td><strong>유아식·처방 액체 의약품</strong></td>
+            <td>비행 중 필요량에 한해 100ml 초과 예외 허용</td>
+            <td>가능</td>
+            <td>보안검색대 사전 신고 및 의약품 영문 처방전 지참 권장</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="exceptions">
+      <h2>2. 환승 시 면세 액체류가 압수되는 치명적 예외 3가지</h2>
+      <h3>1) STEB 봉투 개봉 또는 영수증 미동봉</h3>
+      <p>
+        면세점에서 100ml 초과 화장품이나 주류를 구매할 때 직원이 넣어주는 국제표준 보안봉투(STEB)는
+        내부 영수증이 외부에서 확인되어야 하며, 경유 공항 보안검색을 통과하기 전에 봉투를 뜯으면 예외 적용이 즉시 취소됩니다.
+      </p>
+      <h3>2) 입국 수속 후 국내선으로 환승하는 여정 (미국·호주·일본 등)</h3>
+      <p>
+        국제선 직항 환승 구역(Airside)을 벗어나 첫 도착 공항에서 입국 심사와 세관을 거친 뒤 국내선으로 갈아타는 경우,
+        일반 보안검색을 다시 통과해야 하므로 100ml 초과 면세 액체류는 STEB에 들어 있어도 <strong>반드시 위탁 수하물에 옮겨 담아 재위탁</strong>해야 합니다.
+      </p>
+      <h3>3) 시내 면세점 구매 후 공항 인도장 수령 시 환승 미고지</h3>
+      <p>
+        온라인·시내 면세점에서 주문해 출국장 인도장에서 수령할 때 환승 여정이 있다면,
+        인도장 직원에게 <strong>환승용 STEB 밀봉 포장</strong>을 반드시 요청해야 합니다.
+        처방 액체 의약품 예외는 <a href="/items/e-cigarette-medicine">전자담배·처방 의약품·주사기 규정</a>을 참고하세요.
+      </p>
+    </section>
+
+    <section id="faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <h3>Q. 국제선 환승할 때 면세점에서 산 100ml 넘는 화장품 액체류가 압수되지 않으려면 어떻게 해야 하나요?</h3>
+      <p>액체물 면세품 전용봉투(STEB)에 구매 영수증이 보이도록 밀봉하고 최종 목적지 탑승 전까지 개봉하지 않아야 합니다. 단, 입국 후 국내선으로 환승하는 여정은 위탁 수하물로 옮겨 부쳐야 합니다.</p>
+      <h3>Q. 내용물이 50ml만 남은 150ml 화장품 통은 기내에 들고 탈 수 있나요?</h3>
+      <p>아니요. 용기 자체의 표기 용량이 100ml를 초과하면 남은 양과 무관하게 국제선 기내 반입이 거부됩니다.</p>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,119 +1,84 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const siteTitle = '한국 출발 항공사 수하물 예외 규정 DB';
-const description =
-  '인천·김포·김해·제주 등 한국 출발 항공편의 항공사별 위탁·기내 수하물 예외 규정과 2026년 개정 보조배터리 반입 기준을 구조화해 정리한 참고 데이터베이스입니다.';
+const domain = (Astro.site?.toString() || 'https://1e353399.baggage-db.pages.dev').replace(/\/$/, '');
+const siteName = '한국 출발 수하물 예외 DB';
+const updatedDate = '2026-12-18';
 
-const structuredData = {
+const schema = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: siteTitle,
-  description,
-  inLanguage: 'ko-KR',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${domain}/#organization`,
+      name: siteName,
+      url: `${domain}/`,
+      description:
+        '대한항공·아시아나·제주항공·진에어·티웨이·에어부산 등 한국 출발 항공편의 기내 반입 및 위탁 수하물 예외 규정을 공식 출처 기준으로 정리하는 독립 데이터베이스',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${domain}/#website`,
+      url: `${domain}/`,
+      name: siteName,
+      inLanguage: 'ko-KR',
+      publisher: { '@id': `${domain}/#organization` },
+    },
+  ],
 };
 ---
 
-<BaseLayout title={siteTitle} description={description} structuredData={structuredData}>
-  <section class="hero">
-    <span class="eyebrow">Korea Departure Baggage Exception DB</span>
-    <h1>한국 출발 항공사 수하물 예외 규정 DB</h1>
-    <p class="lead">
-      항공사마다 다르고 운임·노선·품목에 따라 수시로 갈리는 수하물 <strong>예외 규정</strong>만
-      핵심 기준으로 구조화했습니다. 공항 체크인 카운터와 보안검색대에서 추가 요금이나 압수를 피하기 위한
-      2026년 최신 실전 레퍼런스입니다.
+<BaseLayout
+  title="한국 출발 항공사 수하물·기내 반입 예외 규정 DB"
+  description="보조배터리(Wh), 접이식 유모차, 무선 고데기, 공동운항 등 한국 출발 주요 6개 항공사의 수하물 예외 규정을 공식 출처와 수치 비교표로 확인하세요."
+  canonicalUrl={`${domain}/`}
+  schema={schema}
+>
+  <section>
+    <h1>한국 출발 항공사 수하물·기내 반입 예외 규정 DB</h1>
+    <p class="meta-line">
+      대한항공 · 아시아나항공 · 제주항공 · 진에어 · 티웨이항공 · 에어부산 공식 규정 기반 · 최근 검수일: <time datetime={updatedDate}>{updatedDate}</time>
     </p>
-    <div class="meta-row">
-      <span>적용 출발지: 인천(ICN)·김포(GMP)·김해(PUS)·제주(CJU)·청주(CJJ) 등</span>
-      <span>기준 시점: 2026년 12월</span>
-      <span>색인 상태: 공개 문서 2건</span>
-    </div>
+    <p>
+      공항 보안검색과 체크인 카운터에서 자주 압수되거나 추가 요금이 발생하는 <strong>수하물 예외 조건(Wh, cm, kg, 노선별·운임별 차이)</strong>만 정리한 데이터베이스입니다.
+    </p>
+
+    <a href="/guide/korea-airline-baggage-exceptions" class="pillar-card">
+      <span class="pillar-badge">핵심 가이드 · Pillar</span>
+      <h2>한국 출발 주요 6개 항공사 수하물 예외 규정 총정리 &rarr;</h2>
+      <p>FSC·LCC 무료 위탁 허용량, 보조배터리·유모차 기내 반입 기준, 자주 발생하는 예외 조건을 마스터 비교표로 한눈에 확인합니다.</p>
+    </a>
   </section>
 
-  <h2>핵심 규정 문서</h2>
-  <div class="card-grid">
-    <article class="card">
-      <div class="card-num">DOC 01 · PILLAR GUIDE</div>
-      <h3>
-        <a href="/guides/korea-departure-baggage-exceptions/">
-          한국 출발 항공사 수하물 예외 규정 총정리
-        </a>
-      </h3>
-      <p>
-        FSC·LCC 특가 운임 0kg 함정, 미주 노선 23kg×2 예외, 기내 캐리어 두께(20cm) 제한,
-        액체류·면세품 환승, 유모차·악기·스포츠 장비, 코드셰어 적용 원칙을 한눈에 정리했습니다.
-      </p>
-      <a class="card-link" href="/guides/korea-departure-baggage-exceptions/">
-        1번 Pillar 문서 보기 →
-      </a>
-    </article>
+  <section id="items">
+    <h2>1. 품목별 기내 반입·위탁 예외 규정 (6편)</h2>
+    <ul class="grid-2">
+      <li><a href="/items/power-bank-wh-limit">보조배터리 (100Wh·160Wh·개수·보관)</a><span>mAh→Wh 환산 기준, 최대 개수, 단자 절연 및 선반 보관 금지</span></li>
+      <li><a href="/items/stroller-cabin-size">접이식 유모차 기내 반입 및 게이트 위탁</a><span>항공사별 기내 반입 3변 합계(cm) 및 탑승구 앞 수령 조건</span></li>
+      <li><a href="/items/hair-straightener-curler">무선·유선 고데기 기내 반입·위탁 기준</a><span>배터리 일체형·분리형 차이 및 일본 출발 귀국편 압수 예외</span></li>
+      <li><a href="/items/camera-tripod-drone">카메라 삼각대·드론·리튬배터리</a><span>삼각대 접은 길이 제한(cm), 드론 본체 위탁·배터리 기내 분리</span></li>
+      <li><a href="/items/liquids-cosmetics-dutyfree">액체류·화장품·면세품(STEB) 환승 예외</a><span>100ml·1L 지퍼백 규정 및 환승 구간 면세 액체류 압수 방지</span></li>
+      <li><a href="/items/e-cigarette-medicine">전자담배·처방 의약품·주사기</a><span>전자담배 위탁 금지 원칙 및 의료용 주사기 영문 서류 기준</span></li>
+    </ul>
+  </section>
 
-    <article class="card">
-      <div class="card-num">DOC 02 · BATTERY REGULATION</div>
-      <h3>
-        <a href="/guides/power-bank-rules-2026/">
-          한국 출발 보조배터리 기내 반입 규정 (2026년 4월 개정)
-        </a>
-      </h3>
-      <p>
-        2026년 4월 20일 시행된 1인 최대 2개 제한, 160Wh 상한, 기내 사용·충전 전면 금지,
-        단락방지 절연 조치, mAh→Wh 환산표, 교체용 카메라 배터리 예외까지 완벽 정리했습니다.
-      </p>
-      <a class="card-link" href="/guides/power-bank-rules-2026/">
-        2번 보조배터리 문서 보기 →
-      </a>
-    </article>
-  </div>
+  <section id="airlines">
+    <h2>2. 항공사별 무료 허용량 및 예외 규정 (5편)</h2>
+    <ul class="grid-2">
+      <li><a href="/airlines/korean-air-exceptions">대한항공 수하물 예외 규정</a><span>미주·일반 노선 차이 및 골프백·유모차 특수 수하물 합산 기준</span></li>
+      <li><a href="/airlines/asiana-exceptions">아시아나항공 수하물 예외 규정</a><span>3변 합계 158cm 초과 기준 및 악기 기내 별도 좌석(CBBG) 조건</span></li>
+      <li><a href="/airlines/jeju-air-exceptions">제주항공 수하물 예외 규정</a><span>플라이(0kg)·플라이백 운임 차이 및 기내 10kg 초과 수수료</span></li>
+      <li><a href="/airlines/jin-air-exceptions">진에어 수하물 예외 규정</a><span>기본 운임 무료 위탁 15kg 포함 조건 및 노선별 초과 요금</span></li>
+      <li><a href="/airlines/tway-air-exceptions">티웨이항공 수하물 예외 규정</a><span>단거리 vs 유럽 장거리 노선 무료 허용량 및 운임별 차이</span></li>
+    </ul>
+  </section>
 
-  <h2>한국 출발 시 가장 자주 걸리는 예외 TOP 4</h2>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>구분</th>
-          <th>핵심 예외 기준 (2026)</th>
-          <th>위반 시 리스크</th>
-          <th>상세 문서</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>보조배터리</strong></td>
-          <td>
-            <span class="badge danger">위탁 불가</span>
-            1인 최대 2개, 160Wh 이하, 기내 사용·충전 전면 금지, 선반 보관 금지
-          </td>
-          <td>보안검색 압수 또는 폐기, 수속 지연</td>
-          <td><a href="/guides/power-bank-rules-2026/">DOC 02</a></td>
-        </tr>
-        <tr>
-          <td><strong>LCC 특가 운임</strong></td>
-          <td>
-            <span class="badge warn">위탁 0kg</span>
-            제주항공 베이직·트리니티(구 티웨이) 이벤트·에어부산/에어서울/이스타 특가 (진에어는 15kg 포함)
-          </td>
-          <td>공항 현장 위탁 시 편도 5~8만원대 추가 요금</td>
-          <td><a href="/guides/korea-departure-baggage-exceptions/">DOC 01</a></td>
-        </tr>
-        <tr>
-          <td><strong>기내 수하물 크기·합산</strong></td>
-          <td>
-            <span class="badge warn">총 10kg 합산</span>
-            휴대 가방 1개 + 개인 소지품(면세품 포함) 1개 합산, 두께 20cm 제한 항공사 주의
-          </td>
-          <td>탑승구 강제 위탁 수수료 2~3만원 + kg당 초과금</td>
-          <td><a href="/guides/korea-departure-baggage-exceptions/">DOC 01</a></td>
-        </tr>
-        <tr>
-          <td><strong>액체류·김치·고추장</strong></td>
-          <td>
-            <span class="badge ok">국내선 제한 없음</span>
-            국제선은 개별 100ml 이하 · 1L 지퍼백 1개만 기내 허용 (면세품은 STEB 미개봉 예외)
-          </td>
-          <td>국제선 보안검색대 전량 폐기</td>
-          <td><a href="/guides/korea-departure-baggage-exceptions/">DOC 01</a></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  <section id="rules">
+    <h2>3. 노선·결제·귀국편 복합 예외 규정 (3편)</h2>
+    <ul class="grid-2">
+      <li><a href="/rules/codeshare-baggage-rule">공동운항(코드셰어) 수하물 규정</a><span>IATA MSC 원칙 vs 미주 노선(US DOT 마케팅 항공사) 예외</span></li>
+      <li><a href="/rules/prepaid-vs-airport-fee">초과 수하물 사전 구매 vs 공항 현장 결제</a><span>출발 N시간 전 마감 기준, 묶음 할인율 및 환불 불가 조건</span></li>
+      <li><a href="/rules/japan-korea-return-exceptions">일본 출발 한국행 귀국편 주의 품목</a><span>한국 출국 통과 후 일본 공항에서 압수되는 대표 물품 목록</span></li>
+    </ul>
+  </section>
 </BaseLayout>

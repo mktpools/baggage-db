@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const domain = (Astro.site?.toString() || 'https://1e353399.baggage-db.pages.dev').replace(/\/$/, '');
+const canonicalUrl = `${domain}/items/e-cigarette-medicine`;
+const updatedDate = '2026-12-18';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '홈', item: `${domain}/` },
+        { '@type': 'ListItem', position: 2, name: '품목별 예외 규정', item: `${domain}/#items` },
+        { '@type': 'ListItem', position: 3, name: '전자담배·처방 의약품·주사기 기내 반입 조건', item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: '전자담배·처방 의약품·주사기 기내 반입 조건 및 영문 서류',
+      description:
+        '전자담배 위탁 금지·기내 충전 금지·도착국 반입 금지 예외와 당뇨 인슐린 주사기·처방 의약품 기내 반입 시 필요한 영문 진단서·처방전 기준을 정리했습니다.',
+      datePublished: updatedDate,
+      dateModified: updatedDate,
+      inLanguage: 'ko-KR',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      author: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB 편집팀' },
+      publisher: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '전자담배는 위탁 수하물에 넣을 수 있나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '아니요. 전자담배는 리튬배터리와 발열체가 포함되어 있어 용량과 관계없이 위탁 수하물 반입이 전면 금지됩니다. 전원을 끈 상태로 기내에 직접 소지하거나 앞좌석 주머니에 보관해야 하며, 머리 위 선반 보관과 기내 사용·충전 모두 금지됩니다.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '당뇨 인슐린 주사기나 처방약을 기내에 들고 탈 때 어떤 영문 서류가 필요한가요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '환자 성명(여권 영문명 일치), 질환명, 약품 성분명, 용량 및 주사기 휴대가 의학적으로 필요하다는 내용이 기재된 의사 소견서(영문 진단서) 또는 영문 처방전을 지참하고 보안검색대 통과 전 미리 신고해야 합니다.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="전자담배·처방 의약품·주사기 기내 반입 조건 및 영문 서류 기준"
+  description="전자담배 위탁 금지·기내 보관 기준 및 도착국 반입 금지 주의사항, 당뇨 주사기·처방 의약품 기내 반입 영문 서류 준비 방법을 정리했습니다."
+  canonicalUrl={canonicalUrl}
+  schema={schema}
+>
+  <article>
+    <header>
+      <nav aria-label="breadcrumb"><a href="/">홈</a> &gt; <a href="/#items">품목별 예외 규정</a> &gt; 전자담배·처방 의약품·주사기</nav>
+      <h1>전자담배·처방 의약품·주사기 기내 반입 조건 및 영문 서류</h1>
+      <p class="meta-line">
+        <strong>최종 확인일:</strong> <time datetime={updatedDate}>{updatedDate}</time> ·
+        <strong>적용 범위:</strong> 한국 출발 항공보안 기준 및 국제선 주요 도착지 규정
+      </p>
+    </header>
+
+    <section id="summary">
+      <p>
+        <strong>전자담배는 리튬배터리 발열 위험으로 위탁 수하물이 전면 금지되며, 반드시 전원을 끈 상태로 기내에 직접 휴대(선반 보관·기내 충전·사용 금지)해야 합니다.</strong>
+        <strong>당뇨 인슐린 펜·주사기 및 처방 의약품</strong>은 비행 중 필수 의료 용품으로 기내 반입이 예외 허용되지만,
+        보안검색과 해외 입국 세관 통과를 위해 <strong>여권 영문명과 일치하는 영문 진단서(의사 소견서) 또는 영문 처방전</strong>을 반드시 지참하고 원래 포장 상태 그대로 휴대해야 합니다.
+      </p>
+    </section>
+
+    <section id="item-table">
+      <h2>1. 전자담배·의약품·주사기 반입 및 서류 기준표</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>품목</th>
+            <th>기내 반입</th>
+            <th>위탁 수하물</th>
+            <th>필수 조건 및 서류</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>전자담배 본체</strong> (궐련형·액상형)</td>
+            <td>가능 (직접 소지·앞좌석 주머니)</td>
+            <td><strong>절대 불가</strong></td>
+            <td>전원 차단, 선반 보관·기내 충전·사용 전면 금지</td>
+          </tr>
+          <tr>
+            <td><strong>전자담배 액상 (리필)</strong></td>
+            <td>100ml 이하 · 1L 지퍼백 포함</td>
+            <td>가능 (누수 방지 밀봉)</td>
+            <td>국제선 액체류(LAGs) 규정 동일 적용</td>
+          </tr>
+          <tr>
+            <td><strong>당뇨 주사기 · 인슐린 펜</strong></td>
+            <td>가능 (100ml 초과 액체·보냉팩 예외)</td>
+            <td>비권장 (저온 동결·분실 위험)</td>
+            <td>영문 진단서(소견서) 또는 영문 처방전 지참, 보안검색 사전 신고</td>
+          </tr>
+          <tr>
+            <td><strong>일반 처방약 · 향정신성 의약품</strong></td>
+            <td>가능 (여행 기간 필요량)</td>
+            <td>가능 (필수약은 기내 분산 권장)</td>
+            <td>원래 처방 봉투·라벨 유지, 향정신성·마약류 성분은 도착국 반입 허가 사전 확인</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="exceptions">
+      <h2>2. 반드시 확인해야 할 국가별·보안검색 예외</h2>
+      <h3>전자담배 입국 전면 금지 국가 주의</h3>
+      <p>
+        한국 공항에서 기내 반입을 통과했더라도 <strong>대만, 태국, 싱가포르, 홍콩, 베트남</strong> 등 일부 국가·지역은
+        전자담배의 반입·소지 자체를 법으로 금지해 입국 세관에서 압수하거나 고액 벌금을 부과합니다.
+        출발 전 도착지 세관 규정을 반드시 확인해야 합니다.
+      </p>
+      <h3>영문 진단서·처방전에 반드시 들어가야 할 항목</h3>
+      <ul>
+        <li>환자 성명(여권 영문 스펠링과 100% 일치) 및 생년월일</li>
+        <li>진단명과 의약품의 <strong>영문 성분명(Generic Name)</strong>·1일 투여량</li>
+        <li>주사기·바늘·보냉용 젤팩(인슐린 보관용)을 기내에 휴대해야 한다는 의사 소견 및 병원 직인</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <h3>Q. 전자담배는 위탁 수하물에 넣을 수 있나요?</h3>
+      <p>아니요. 전자담배는 보조배터리와 동일하게 위탁 수하물 반입이 전면 금지되며, 기내에서도 머리 위 선반이 아닌 몸에 소지하거나 앞좌석 주머니에 보관해야 합니다.</p>
+      <h3>Q. 당뇨 인슐린 보냉용 아이스팩도 기내에 들고 탈 수 있나요?</h3>
+      <p>네, 의약품 냉장 보관에 필요한 보냉팩은 영문 처방전·진단서를 제시하고 보안검색대에 사전 신고할 경우 100ml 액체류 제한의 예외로 기내 반입이 허용됩니다(완전히 얼린 고체 상태 권장).</p>
+    </section>
+  </article>
+</BaseLayout>

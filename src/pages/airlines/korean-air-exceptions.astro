@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const domain = (Astro.site?.toString() || 'https://1e353399.baggage-db.pages.dev').replace(/\/$/, '');
+const canonicalUrl = `${domain}/airlines/korean-air-exceptions`;
+const updatedDate = '2026-12-18';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '홈', item: `${domain}/` },
+        { '@type': 'ListItem', position: 2, name: '항공사별 예외 규정', item: `${domain}/#airlines` },
+        { '@type': 'ListItem', position: 3, name: '대한항공 수하물 예외 규정', item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: '대한항공 기내 반입·위탁 수하물 예외 규정 및 무료 허용량',
+      description:
+        '대한항공 일반석·프레스티지석의 미주 노선 23kg×2 예외, 일반 국제선 23kg×1, 국내선 20kg, 골프백·스포츠 장비 특수 수하물 합산 규정과 보조배터리 2개 제한을 정리했습니다.',
+      datePublished: updatedDate,
+      dateModified: updatedDate,
+      inLanguage: 'ko-KR',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      author: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB 편집팀' },
+      publisher: { '@type': 'Organization', name: '한국 출발 수하물 예외 DB' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '대한항공 일반석 미주 노선 무료 위탁 수하물 개수와 무게 기준은 어떻게 되나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '대한항공 일반석(이코노미) 미주 출도착 노선은 개당 23kg 이하, 3변의 합 158cm 이하 위탁 수하물을 2개까지 무료로 제공합니다(미주 외 일반 국제선은 23kg 1개, 국내선은 20kg 이내).',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '대한항공 골프백 위탁 시 3변 합계 158cm 초과 수수료가 붙나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '대한항공은 골프백 1개와 일반 수하물 1개의 무게 합이 23kg 이하인 경우 위탁 수하물 1개로 간주하며, 골프 장비의 경우 세 변의 합이 158cm를 초과해 203cm 이내라도 별도 크기 초과 수수료를 면제하는 특수 수하물 예외가 적용됩니다(단, 23kg 초과 시 무게 초과 요금 부과).',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="대한항공 기내 반입·위탁 수하물 예외 규정 및 무료 허용량 (미주·골프백)"
+  description="대한항공 미주 노선 23kg 2개 예외, 일반 국제선·국내선 무료 허용량, 골프백 특수 수하물 합산 기준, 유모차 및 보조배터리 규정을 정리했습니다."
+  canonicalUrl={canonicalUrl}
+  schema={schema}
+>
+  <article>
+    <header>
+      <nav aria-label="breadcrumb"><a href="/">홈</a> &gt; <a href="/#airlines">항공사별 예외 규정</a> &gt; 대한항공 수하물 예외 규정</nav>
+      <h1>대한항공 기내 반입·위탁 수하물 예외 규정 및 무료 허용량</h1>
+      <p class="meta-line">
+        <strong>최종 확인일:</strong> <time datetime={updatedDate}>{updatedDate}</time> ·
+        <strong>항공사 코드:</strong> KE (대한항공)
+      </p>
+    </header>
+
+    <section id="summary">
+      <p>
+        <strong>대한항공 일반석(이코노미)은 일반 국제선 23kg 1개(3변 합 158cm)가 기본이지만, 미주(미국·캐나다) 노선은 23kg 2개, 브라질 노선은 32kg 2개, 국내선은 20kg 이내로 노선별 예외가 큽니다.</strong>
+        또한 골프백 1개 + 일반 가방 1개의 합산 무게가 23kg 이하이면 위탁 1개로 인정하고, 골프·스키 등 스포츠 장비는 3변 합 158cm 초과(203cm 이내) 크기 요금을 면제하는 대표 예외가 있습니다.
+        보조배터리는 2026년 4월 20일부터 160Wh 이하 1인 최대 2개 기내 휴대만 허용되며 기내 사용·충전이 전면 금지됩니다.
+      </p>
+    </section>
+
+    <section id="ke-table">
+      <h2>1. 대한항공 노선·좌석별 무료 수하물 허용량 비교표</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>구간</th>
+            <th>일반석 (이코노미)</th>
+            <th>프레스티지석</th>
+            <th>일등석</th>
+            <th>규격 상한</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>국제선 (미주·브라질 제외)</strong></td>
+            <td>23kg × 1개</td>
+            <td>32kg × 2개</td>
+            <td>32kg × 3개</td>
+            <td>개당 3변 합 158cm 이내</td>
+          </tr>
+          <tr>
+            <td><strong>국제선 (미주 출도착)</strong></td>
+            <td><strong>23kg × 2개</strong></td>
+            <td>32kg × 2개</td>
+            <td>32kg × 3개</td>
+            <td>개당 3변 합 158cm 이내</td>
+          </tr>
+          <tr>
+            <td><strong>국제선 (브라질 출도착)</strong></td>
+            <td><strong>32kg × 2개</strong></td>
+            <td>32kg × 2개</td>
+            <td>32kg × 3개</td>
+            <td>개당 3변 합 158cm 이내</td>
+          </tr>
+          <tr>
+            <td><strong>국내선</strong></td>
+            <td>20kg 이내</td>
+            <td>30kg 이내</td>
+            <td>-</td>
+            <td>3변 합 158cm 이내</td>
+          </tr>
+          <tr>
+            <td><strong>기내 휴대 수하물 (공통)</strong></td>
+            <td>10kg (가방 1 + 소지품 1 합산)</td>
+            <td>18kg (2개 합산)</td>
+            <td>18kg (2개 합산)</td>
+            <td>3변 합 115cm (20×55×40cm)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="exceptions">
+      <h2>2. 대한항공 특수 수하물 및 핵심 예외 조건</h2>
+      <h3>골프백·스포츠 장비 특수 수하물 합산 예외</h3>
+      <p>
+        골프백 1개와 일반 수하물 1개의 무게 합이 23kg 이하일 때 위탁 수하물 1개로 처리됩니다.
+        골프·스키·스노보드 장비는 세 변의 합이 158cm를 넘더라도 203cm 이내라면 크기 초과 수수료가 면제되지만,
+        합산 무게가 23kg을 초과하면 초과 무게 요금이 부과됩니다.
+      </p>
+      <h3>유아 수하물 및 접이식 유모차</h3>
+      <p>
+        좌석을 점유하지 않는 유아(만 2세 미만)는 국제선 기준 10kg 이내(3변 합 115cm) 위탁 수하물 1개(미주 노선은 23kg 1개)와
+        접이식 유모차·카시트·요람 중 1개를 무료로 추가 위탁할 수 있습니다. 자세한 유모차 기내 규격은 <a href="/items/stroller-cabin-size">접이식 유모차 기내 반입 비교</a>를 참고하세요.
+      </p>
+      <h3>보조배터리·전자담배 및 공동운항</h3>
+      <p>
+        대한항공은 2026년 4월 20일부터 보조배터리 1인 2개(160Wh 이하) 제한, 단락방지 조치, 기내 선반 보관 금지, 기내 사용·충전 전면 금지를 시행합니다.
+        코드셰어(공동운항) 여정 시 규정 적용은 <a href="/rules/codeshare-baggage-rule">공동운항 수하물 규정</a>을 확인하세요.
+      </p>
+    </section>
+
+    <section id="faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <h3>Q. 대한항공 일반석 미주 노선 무료 위탁 수하물은 몇 개인가요?</h3>
+      <p>미주 출도착 노선 일반석은 개당 23kg 이하, 3변 합 158cm 이하 수하물 2개가 무료로 제공됩니다.</p>
+      <h3>Q. 대한항공 골프백은 3변 합계 158cm를 넘어도 무료로 부칠 수 있나요?</h3>
+      <p>네. 골프백은 3변 합 203cm 이내까지 크기 초과 수수료가 면제되며, 골프백 1개와 일반 가방 1개의 합산 무게가 23kg 이하라면 무료 위탁 1개로 인정됩니다.</p>
+    </section>
+  </article>
+</BaseLayout>
